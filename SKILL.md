@@ -1,0 +1,59 @@
+---
+name: clarity-ko
+description: 한국어 글을 clarity 방식으로 같이 쓰기(인터뷰) · 고쳐 쓰기 · 평가 · 글버릇 통계를 하는 한국어판. 영어 원본 clarity 스킬의 절차를 그대로 따르고, 인터뷰 질문 · 글버릇 목록 · 평가 칸 이름 · 통계 대본만 한국어 것으로 바꿔 쓴다. "/clarity-ko", "클래리티", "글 같이 쓰자", "글 고쳐줘", "글 평가해줘", "글버릇 통계" 에서 대상이 한국어 글이면 clarity 대신 이것을 연다. 영어 글은 clarity.
+---
+
+# 클래리티 한국어판
+
+영어 원본 clarity(`npx skills add addyosmani/clarity -g`)가 `~/.claude/skills/clarity` 에 깔려 있어야 한다. 이 한국어판은 원본을 고치지 않고 읽기만 한다. 원본의 절차를 그대로 따르고 아래 셋만 한국어 것으로 바꿔 쓴다.
+
+## 시작할 때
+
+1. `python3 ~/.claude/skills/clarity-ko/scripts/check.py --quiet` 를 돌린다. 「실패」가 나오면 사용자에게 한 줄로 알리고 일은 계속한다. 대개 영어 원본이 갱신됐는데 한국어판이 아직 맞추지 않은 경우다.
+2. `~/.claude/skills/clarity/SKILL.md` 를 끝까지 읽고 그 절차를 따른다: 모드 고르기, 안전장치, 글의 일 정하기, 모드별 차례, 마지막 점검. 원본이 읽으라는 파일은 `~/.claude/skills/clarity/` 기준 경로다.
+3. 원본이 아래 왼쪽 파일을 읽으라고 하면 오른쪽도 함께 읽고 한국어 것을 쓴다.
+
+| 원본이 읽으라는 것 | 한국어 글에서는 |
+|---|---|
+| `references/interview.md` | 함께 `references/interview-ko.md` 를 읽고 그 질문과 출처 메모 양식을 그대로 쓴다 |
+| `references/edit.md` | 함께 `references/patterns-ko.md` 를 읽고 살필 말과 두 시험은 한국어 것을 쓴다 |
+| `references/review.md` | 함께 `references/patterns-ko.md` 「평가 양식」을 읽고 칸 이름은 한국어 것을 쓴다. 판정 낱말과 규율은 그대로 |
+| `scripts/prose_stats.py` | `scripts/prose_stats_ko.py` (아래 Lint) |
+
+`references/longform.md` 와 `references/medium.md` 는 원본 것을 그대로 읽는다. 오른쪽 칸의 파일은 이 스킬 폴더 `~/.claude/skills/clarity-ko/` 기준 경로다.
+
+## 한국어 말과 모드
+
+모드 낱말이 한국어로 오면 아래처럼 읽는다. 원본의 모드 고르기 규칙(낱말이 없으면 요청에서 추론)은 그대로다.
+
+| 한국어 말 | 원본 모드 |
+|---|---|
+| 인터뷰 · 같이 쓰자 · 새로 쓰자 · 초안 | Co-write |
+| 고쳐 줘 · 다듬어 줘 · 윤문 · 다시 써 줘 | Rewrite |
+| 평가 · 검토 · 봐 줘 · 고치지는 말고 | Review |
+| 글버릇 통계 · 통계 · 린트 | Lint |
+
+## Lint
+
+```bash
+python3 ~/.claude/skills/clarity/scripts/strip_markdown.py draft.md > <임시 폴더>/clarity-draft.txt
+python3 ~/.claude/skills/clarity-ko/scripts/prose_stats_ko.py <임시 폴더>/clarity-draft.txt
+```
+
+`<임시 폴더>` 는 그 세션이 임시 파일을 두는 자리다. 원본 대본은 낱말을 로마자로만 세어 한국어 글의 버릇을 잡지 못한다. 한국어 대본은 그 대본을 항목마다 한국어로 옮긴 것이고, 종합 점수를 내지 않는 것도 같다. 걸린 자리는 문단을 열어 `references/patterns-ko.md` 로 판단한다. 대본은 목록에 있는 표현만 잡으므로, 걸리지 않은 문단도 읽어서 본다.
+
+## 한국어에서 더 지킬 것
+
+- 종결 등급(합쇼체 · 해요체 · 평어)은 저자 표본이나 원문을 따르고 한 글 안에서 섞지 않는다.
+- 저자에게 하는 질문, 고친 뒤 메모, `[TK: 질문]` 은 한국어로 쓴다.
+- humanize-korean 스킬이 깔려 있어도 목적이 다르다(내용은 두고 문체만 윤문). 번역투 목록만 빌려 쓰고 그 스킬의 경로 · 점수 · 변경률 규칙은 가져오지 않는다.
+
+## 영어 원본이 갱신되면
+
+원본을 갱신했으면(`npx skills update clarity -g -y`) 아래 점검을 돌린다. `scripts/update_upstream.sh` 를 예약 작업으로 걸어 두면 매일 두 스킬을 갱신하고 이 점검까지 돌린다. 한국어판이 따라가야 할 것이 생기면 맥 알림을 띄우고 `~/.local/state/clarity-ko/upstream-changed.txt` 에 무엇이 바뀌었는지 적는다(README 「자동 갱신」).
+
+```bash
+python3 ~/.claude/skills/clarity-ko/scripts/check.py
+```
+
+알려 준 한국어 짝(`scripts/prose_stats_ko.py` 의 목록, `references/interview-ko.md`, `references/patterns-ko.md`, 이 파일의 표)을 손본 뒤 `--accept-upstream` 으로 새 모습을 적는다. 이 스킬을 고친 뒤에도 같은 점검을 돌린다. 가리킨 파일이 있는지, 한국어 대본이 `tests/` 의 표본(버릇을 넣은 글과 사람이 쓴 글)에서 정해 둔 답을 내는지 본다.

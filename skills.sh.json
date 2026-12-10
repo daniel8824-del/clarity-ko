@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Writing",
+      "description": "Korean companion to Clarity: co-write, rewrite, review, and lint Korean prose so it stays specific and recognizably the author's.",
+      "skills": ["clarity-ko"]
+    }
+  ]
+}
