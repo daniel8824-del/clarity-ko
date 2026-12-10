@@ -17,7 +17,7 @@ description: 한국어 글을 clarity 방식으로 같이 쓰기(인터뷰) · �
 |---|---|
 | `references/interview.md` | 함께 `references/interview-ko.md` 를 읽고 그 질문과 출처 메모 양식을 그대로 쓴다 |
 | `references/edit.md` | 함께 `references/patterns-ko.md` 를 읽고 살필 말과 두 시험은 한국어 것을 쓴다 |
-| `references/review.md` | 함께 `references/patterns-ko.md` 「평가 양식」을 읽고 칸 이름은 한국어 것을 쓴다. 판정 낱말과 규율은 그대로 |
+| `references/review.md` | 함께 `references/patterns-ko.md` 「평가 양식」을 읽고 칸 이름과 판정 이름은 한국어 것을 쓴다. 판정의 뜻과 규율은 그대로 |
 | `scripts/prose_stats.py` | `scripts/prose_stats_ko.py` (아래 Lint) |
 
 `references/longform.md` 와 `references/medium.md` 는 원본 것을 그대로 읽는다. 오른쪽 칸의 파일은 이 스킬 폴더 `~/.claude/skills/clarity-ko/` 기준 경로다.
@@ -29,8 +29,8 @@ description: 한국어 글을 clarity 방식으로 같이 쓰기(인터뷰) · �
 | 한국어 말 | 원본 모드 |
 |---|---|
 | 인터뷰 · 같이 쓰자 · 새로 쓰자 · 초안 | Co-write |
-| 고쳐 줘 · 다듬어 줘 · 윤문 · 다시 써 줘 | Rewrite |
-| 평가 · 검토 · 봐 줘 · 고치지는 말고 | Review |
+| 다듬어줘 · 고쳐 줘 · 윤문 · 다시 써 줘 | Rewrite |
+| 평가해줘 · 평가 · 검토 · 봐 줘 · 고치지는 말고 | Review |
 | 글버릇 통계 · 통계 · 린트 | Lint |
 
 ## Lint
@@ -45,7 +45,13 @@ python3 ~/.claude/skills/clarity-ko/scripts/prose_stats_ko.py <임시 폴더>/cl
 ## 한국어에서 더 지킬 것
 
 - 종결 등급(합쇼체 · 해요체 · 평어)은 저자 표본이나 원문을 따르고 한 글 안에서 섞지 않는다.
-- 저자에게 하는 질문, 고친 뒤 메모, `[TK: 질문]` 은 한국어로 쓴다.
+- 저자에게 하는 질문, 고친 뒤 메모, 빈칸은 한국어로 쓴다.
+
+## 저자에게 하는 말
+
+- 원본의 `[TK: 질문]` 은 한국어 글에서 `[빈칸: 질문]` 으로 쓴다. 메모와 질문에서도 「TK」 대신 「빈칸」이라고 한다.
+- 판정은 유지(keep) / 수정(revise) / 질문(ask-author) / 제외(cut) 로 쓴다. 저자에게는 한국어 이름만 보인다.
+- 저자에게 하는 말에 스킬, 모드, 대본, 원본, 통계 대본, 영어 패턴 이름 같은 안쪽 말을 쓰지 않는다. 대본이 짚은 곳은 「~가 걸렸어요」가 아니라 그 구절과 까닭으로 말한다.
 - humanize-korean 스킬이 깔려 있어도 목적이 다르다(내용은 두고 문체만 윤문). 번역투 목록만 빌려 쓰고 그 스킬의 경로 · 점수 · 변경률 규칙은 가져오지 않는다.
 
 ## 영어 원본이 갱신되면

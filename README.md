@@ -2,7 +2,7 @@
 
 [addyosmani/clarity](https://github.com/addyosmani/clarity) 의 한국어판 에이전트 스킬입니다. A Korean companion skill for Addy Osmani's Clarity writing skill.
 
-clarity 는 글을 대신 써 주는 스킬이 아니라, 저자에게 먼저 묻고 저자의 재료로 글을 짓게 하는 스킬입니다. 사실이나 경험을 지어내지 않고, 빈자리는 `[TK: 질문]` 으로 남깁니다. clarity-ko 는 그 절차를 그대로 따르면서 한국어 글에 필요한 네 가지만 바꿉니다.
+clarity 는 글을 대신 써 주는 스킬이 아니라, 저자에게 먼저 묻고 저자의 재료로 글을 짓게 하는 스킬입니다. 사실이나 경험을 지어내지 않고, 빈자리는 `[TK: 질문]`(한국어판에서는 `[빈칸: 질문]`)으로 남깁니다. clarity-ko 는 그 절차를 그대로 따르면서 한국어 글에 필요한 네 가지만 바꿉니다.
 
 - 인터뷰 질문과 출처 메모 양식을 한국어 문구로 고정합니다.
 - 고쳐 쓰기 · 평가 때 살필 글버릇 목록을 한국어 표현으로 둡니다.
