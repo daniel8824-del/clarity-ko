@@ -135,7 +135,9 @@ def check_frontmatter():
 
 def check_files():
     for path in REQUIRED:
-        note(path.is_file(), f"파일이 있다: {path.relative_to(SKILL.parent)}")
+        # npx skills 는 clarity-ko 를 ~/.agents/skills 로 가는 링크로 깔기도 해서 두 스킬의 부모 폴더가 다를 수 있다.
+        base = next((d for d in (SKILL.parent, CLARITY.parent) if path.is_relative_to(d)), None)
+        note(path.is_file(), f"파일이 있다: {path.relative_to(base) if base else path}")
 
 
 def check_linked_paths():
