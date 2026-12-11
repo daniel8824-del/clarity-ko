@@ -11,6 +11,23 @@ clarity 는 글을 대신 써 주는 스킬이 아니라, 저자에게 먼저 �
 
 ## 설치
 
+### claude.ai 채팅
+
+1. claude.ai 설정에서 코드 실행을 켭니다(스킬이 글버릇 통계 대본을 돌립니다).
+2. Customize → Plugins → Add → Add marketplace → Add from a repository 에 `daniel8824-del/clarity-ko` 를 넣습니다.
+3. 목록에 나온 clarity-ko 를 설치합니다. 영어 원본 clarity 의 필요한 파일이 함께 들어 있어 따로 깔 것은 없습니다.
+4. 새 채팅에서 「같이 쓰자」, 「다듬어줘」, 「평가해줘」, 「글버릇 통계」라고 말합니다.
+
+Claude Code 에서는 `/plugin install clarity-ko --marketplace daniel8824-del/clarity-ko` 로도 깔 수 있습니다.
+
+### 클래리티 글쓰기 앱
+
+같은 스킬로 가운데 원고와 옆 대화를 나눠 쓰는 앱입니다: https://claude.ai/artifact/DnFEZQKZH4jCrGdYXvQgwR
+
+링크로 열기만 하면 다른 계정에서는 Claude 를 부를 수 없어 기능이 꺼집니다. 열린 화면의 「…」 → 「복제」로 자기 사본을 만들어 쓰세요.
+
+### Claude Code 전역(맥, 자동 갱신)
+
 clarity-ko 는 영어 원본의 절차 문서를 읽어 쓰므로 두 스킬을 함께 깝니다. Claude Code 전역(`~/.claude/skills`) 기준입니다.
 
 ```bash

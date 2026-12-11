@@ -232,12 +232,31 @@ def check_port(accept):
     note(not changed, "영어 원본의 목록과 문서가 적어 둔 모습과 같다" + ("".join(f"\n         {c}" for c in changed) + "\n         한국어 짝을 손본 뒤 --accept-upstream" if changed else ""))
 
 
+def check_plugin():
+    # claude.ai 묶음판(plugin/)이 지금 SKILL.md, references, 원본 clarity 로 새로 만든 것과 같은지 본다
+    target = SKILL / "plugin"
+    if not target.is_dir():
+        return
+    spec = importlib.util.spec_from_file_location("build_plugin", HERE / "build_plugin.py")
+    bp = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bp)
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            bp.build(Path(tmp))
+            diff = bp.same_tree(Path(tmp), target)
+        except SystemExit as e:
+            diff = [str(e)]
+    note(not diff, "claude.ai 묶음판 plugin/ 이 최신이다" + ("" if not diff else f" ({'; '.join(diff[:3])} · python3 scripts/build_plugin.py 로 다시 만들 것)"))
+
+
 def main():
     check_frontmatter()
     check_files()
     check_linked_paths()
     check_lint()
     check_port("--accept-upstream" in sys.argv[1:])
+    check_plugin()
     if not QUIET:
         print()
     print(f"실패 {len(failures)}" if failures else "모두 통과")

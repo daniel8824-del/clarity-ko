@@ -1,0 +1,10 @@
+{
+  "name": "clarity-ko",
+  "description": "한국어 글을 같이 쓰고(인터뷰), 다듬고, 평가하고, 글버릇 통계를 내는 clarity 한국어판. 영어 원본 addyosmani/clarity 를 함께 담았다.",
+  "author": {
+    "name": "daniel8824-del",
+    "url": "https://github.com/daniel8824-del/clarity-ko"
+  },
+  "homepage": "https://github.com/daniel8824-del/clarity-ko",
+  "license": "MIT"
+}
