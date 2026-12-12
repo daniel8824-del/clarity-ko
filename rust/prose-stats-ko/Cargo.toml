@@ -1,0 +1,20 @@
+[package]
+name = "prose-stats-ko"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Rust/WebAssembly port of clarity-ko's prose_stats_ko.py"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+fancy-regex = { version = "0.20", default-features = false, features = ["std", "unicode"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

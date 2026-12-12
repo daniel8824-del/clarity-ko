@@ -250,6 +250,23 @@ def check_plugin():
     note(not diff, "claude.ai 묶음판 plugin/ 이 최신이다" + ("" if not diff else f" ({'; '.join(diff[:3])} · python3 scripts/build_plugin.py 로 다시 만들 것)"))
 
 
+def check_rust():
+    # 앱 안 통계(러스트 웹어셈블리)가 읽는 목록 rust/prose-stats-ko/data/lists.json 이 지금 파이썬 대본의 목록과 같은지 본다(cargo 없이)
+    data = SKILL / "rust" / "prose-stats-ko" / "data" / "lists.json"
+    if not data.is_file():
+        return
+    spec = importlib.util.spec_from_file_location("export_lists", SKILL / "rust" / "prose-stats-ko" / "tools" / "export_lists.py")
+    ex = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ex)
+    mspec = importlib.util.spec_from_file_location("prose_stats_ko_now", HERE / "prose_stats_ko.py")
+    mod = importlib.util.module_from_spec(mspec)
+    mspec.loader.exec_module(mod)
+    now = {n: ex.plain(v, n) for n, v in vars(mod).items() if n.isupper() and not n.startswith("_")}
+    saved = json.loads(data.read_text(encoding="utf-8")).get("constants", {})
+    changed = sorted(k for k in set(now) | set(saved) if now.get(k) != saved.get(k))
+    note(not changed, "앱 안 러스트 통계의 목록이 파이썬 대본과 같다" + ("" if not changed else f" (다름: {', '.join(changed[:5])} · rust/prose-stats-ko 에서 bash tools/compare.sh 로 다시 빌드할 것)"))
+
+
 def main():
     check_frontmatter()
     check_files()
@@ -257,6 +274,7 @@ def main():
     check_lint()
     check_port("--accept-upstream" in sys.argv[1:])
     check_plugin()
+    check_rust()
     if not QUIET:
         print()
     print(f"실패 {len(failures)}" if failures else "모두 통과")
